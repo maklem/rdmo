@@ -40,7 +40,7 @@ def flatten_catalog_nodes(node, include_help=False):
     # `'model' : str(node._meta)`: follow `ElementModelSerializerMixin`
     # other fields follow `rdmo/projects/answers.py::get_verbose_fields`
     yield {
-        'model': str(node._meta),
+        'model': node._meta.label_lower,
         'title': markdown2html(getattr(node,'short_title', '')) or markdown2html(getattr(node,'title', '')),
         'text': markdown2html(getattr(node,'text', '')),
         'help': markdown2html(getattr(node,'help', '')) if include_help else '',
